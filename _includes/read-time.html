@@ -1,0 +1,35 @@
+<!--
+  읽는 시간 (한국어 기준으로 덮어씀)
+  테마 원본은 영어 기준(분당 180단어)이라 한글 글이 2배 이상 길게 나와서,
+  글자 수(공백 제외) ÷ 분당 500자로 계산한다.
+-->
+{% assign text = include.content | strip_html | strip_newlines | remove: ' ' %}
+{% assign chars = text | size %}
+{% assign cpm = 500 %}
+{% assign min_time = 1 %}
+{% assign read_time = chars | divided_by: cpm %}
+{% unless read_time > 0 %}
+  {% assign read_time = min_time %}
+{% endunless %}
+
+{% capture read_prompt %}
+  {{- site.data.locales[include.lang].post.read_time.prompt -}}
+{% endcapture %}
+
+<span
+  class="readtime"
+  data-bs-toggle="tooltip"
+  data-bs-placement="bottom"
+  title="{{ chars }}자"
+>
+  <em>
+    {{- read_time -}}
+    {{ ' ' }}
+    {{- site.data.locales[include.lang].post.read_time.unit -}}
+  </em>
+  {%- if include.prompt -%}
+    {%- assign _prompt_words = read_prompt | number_of_words: 'auto' -%}
+    {%- unless _prompt_words > 1 -%}{{ ' ' }}{%- endunless -%}
+    {{ read_prompt }}
+  {%- endif -%}
+</span>

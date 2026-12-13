@@ -1,0 +1,47 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* 1. 한국어 줄바꿈: 단어 중간에서 끊기지 않게 ("쉽습니/다" 방지). 긴 URL은 그래도 줄바꿈 */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 2. 탭할 때 회색/파란 번쩍임 제거 (모바일) */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 3. 모바일에서 표가 화면 밖으로 잘리지 않게: 칸 안에서 줄바꿈하고 글씨를 살짝 줄임 */
+@media (max-width: 576px) {
+  .content .table-wrapper > table {
+    font-size: 0.875rem;
+  }
+  .content .table-wrapper > table th,
+  .content .table-wrapper > table td {
+    white-space: normal;
+    min-width: 4.5em;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+}
+
+/* 4. 터치 기기에서 소제목 옆 # 링크 숨김 (마우스가 있는 기기에서는 그대로) */
+@media (hover: none) {
+  .content :is(h2, h3, h4, h5) > a.anchor {
+    display: none;
+  }
+}
