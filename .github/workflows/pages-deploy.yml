@@ -71,3 +71,28 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # 배포가 끝나면 IndexNow(Bing·네이버 등)에 사이트맵의 주소들을 알린다.
+  # 키 파일: /zero-lab/31e71ad4b90712a7c8a8889ae704e94f.txt (공개용 키라 비밀 아님)
+  indexnow:
+    runs-on: ubuntu-latest
+    needs: deploy
+    continue-on-error: true
+    env:
+      INDEXNOW_KEY: "31e71ad4b90712a7c8a8889ae704e94f"
+      SITE: "https://lyeon1111-blip.github.io/zero-lab"
+    steps:
+      - name: Submit URLs to IndexNow
+        run: |
+          sleep 60  # Pages 캐시가 새 파일을 내보낼 시간
+          curl -fsS "$SITE/$INDEXNOW_KEY.txt" | grep -qx "$INDEXNOW_KEY"
+          urls=$(curl -fsS "$SITE/sitemap.xml" | grep -oP '(?<=<loc>)[^<]+' | head -n 1000)
+          [ -n "$urls" ] || { echo "sitemap에서 주소를 못 찾음"; exit 1; }
+          body=$(jq -n --arg key "$INDEXNOW_KEY" --arg loc "$SITE/$INDEXNOW_KEY.txt" \
+            --arg urls "$urls" \
+            '{host:"lyeon1111-blip.github.io", key:$key, keyLocation:$loc, urlList:($urls|split("\n"))}')
+          echo "$body" | jq '.urlList | length'
+          code=$(curl -sS -o /dev/stderr -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          echo "IndexNow 응답 코드: $code"
+          [ "$code" = 200 ] || [ "$code" = 202 ]
