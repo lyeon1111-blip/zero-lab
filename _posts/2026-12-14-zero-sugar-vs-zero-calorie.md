@@ -63,6 +63,8 @@ _2026년 12월 구매 제품 라벨 기준. 계산은 직접 함._
 
 제가 확인한 인기 제품 7종 중에서는 밀키스 제로가 100ml당 3.2kcal였습니다. 제품별 비교는 [인기 제로음료 7가지 비교]({{ '/posts/zero-drinks-recommend/' | relative_url }})에 정리했습니다.
 
+{% include newsletter-cta.html %}
+
 ## 참고 자료
 
 - [식품의약품안전처 컨슈머 뉴스레터 Issue.36, 무당·무가당 표시와 감미료·열량 표시 (2026-09-11)](https://www.mfds.go.kr/brd/m_61/view.do?seq=54457)
