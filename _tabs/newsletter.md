@@ -13,4 +13,4 @@ title: 뉴스레터
 
 {% include newsletter-form.html %}
 
-구독 버튼을 누르면 확인 메일이 한 번 더 가요. 그 메일의 확인 버튼까지 눌러야 구독이 끝나요. 수집한 이메일은 뉴스레터 발송에만 쓰고, 자세한 내용은 [개인정보처리방침]({{ '/privacy/' | relative_url }})에 적어 두었어요.
+구독 버튼을 누르면 확인 메일(영어, 제목 'Confirmation email')이 한 번 더 가요. 그 메일의 **Confirm your email** 버튼까지 눌러야 구독이 끝나요. 수집한 이메일은 뉴스레터 발송에만 쓰고, 자세한 내용은 [개인정보처리방침]({{ '/privacy/' | relative_url }})에 적어 두었어요.
